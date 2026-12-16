@@ -15,7 +15,7 @@ def abrir_site():
 # Permite que o seu site (Frontend) se comunique com este código Python
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[""https://sistema-eventos-yfly.onrender.com", "http://127.0.0.1:8000""],  # Em produção, troque "*" pelo domínio do seu site (ex: "https://seusite.com.br")
+    allow_origins=["https://sistema-eventos-yfly.onrender.com", "http://127.0.0.1:8000"],  # Em produção, troque "*" pelo domínio do seu site (ex: "https://seusite.com.br")
     allow_methods=["*"],
     allow_headers=["*"],
 )
