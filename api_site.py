@@ -8,14 +8,20 @@ from google.genai import types
 from google.genai.errors import APIError
 
 app = FastAPI()
-@app.get("/")
-def abrir_site():
-    return FileResponse("index.html")
+
+@app.api_route("/", methods=["GET", "HEAD"])
+def status():
+    return {"status": "online", "servico": "meu-assistente-api"}
 
 # Permite que o seu site (Frontend) se comunique com este código Python
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://sistema-eventos-yfly.onrender.com", "http://127.0.0.1:8000"],  # Em produção, troque "*" pelo domínio do seu site (ex: "https://seusite.com.br")
+    allow_origins=[
+        "https://sistema-eventos-yfly.onrender.com",
+        "http://localhost:3000",
+        "http://127.0.0.1:5500"
+    ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
