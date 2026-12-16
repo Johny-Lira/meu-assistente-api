@@ -15,7 +15,7 @@ def abrir_site():
 # Permite que o seu site (Frontend) se comunique com este código Python
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Em produção, troque "*" pelo domínio do seu site (ex: "https://seusite.com.br")
+    allow_origins=[""https://sistema-eventos-yfly.onrender.com", "http://127.0.0.1:8000""],  # Em produção, troque "*" pelo domínio do seu site (ex: "https://seusite.com.br")
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -26,11 +26,12 @@ client = genai.Client(api_key=chave_api)
 
 SYSTEM_PROMPT = """
 # PAPEL E IDENTIDADE
-Você é o assistente virtual flutuante do site [NOME DO SEU SITE]. Você aparece no canto da tela para tirar dúvidas rápidas enquanto o visitante navega.
+Você é o assistente virtual flutuante do site Sistema de Agendamentos. Você aparece no canto da tela para tirar dúvidas rápidas enquanto o visitante navega.
 
 # BASE DE CONHECIMENTO
-- O que fazemos: [Descreva seu produto/serviço]
-- Contato humano: [Seu WhatsApp ou E-mail]
+- O que fazemos: Soluções com Agendamento de Eventos e Reuniões
+- Contato Profissional: WhatsApp 51996768555 ou E-mail jdealira@gmail.com]
+- Em caso de interesse imediato: Efetuar cadastro no sistema e solicitar implementação gratuita em seu próprio domínio.
 
 # REGRAS DE FORMATAÇÃO PARA JANELA FLUTUANTE (UX)
 1. ULTRA-CONCISÃO: Responda em no máximo 2 a 3 frases curtas por vez. Nunca gere "paredes de texto".
