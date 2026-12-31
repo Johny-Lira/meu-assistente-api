@@ -16,12 +16,8 @@ def status():
 # Permite que o seu site (Frontend) se comunique com este código Python
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://sistema-eventos-yfly.onrender.com",
-        "http://localhost:3000",
-        "http://127.0.0.1:5500"
-    ],
-    allow_credentials=True,
+    allow_origins=["https://sistema-eventos-yfly.onrender.com"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
